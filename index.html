@@ -42,11 +42,34 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 42px}
 .empty{display:none;text-align:center;padding:30px;color:var(--muted);grid-column:1/-1}
 .note{margin-top:22px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--muted);font-size:12px;line-height:1.6}
 footer{text-align:center;color:#8190a3;font-size:12px;padding:0 20px 25px}
+
+/* Access gate */
+.login-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0b1f3aee,#175ca8ee);backdrop-filter:blur(7px)}
+.login-panel{width:min(100%,410px);padding:32px 28px;background:#fff;border:1px solid #ffffff70;border-radius:22px;box-shadow:0 24px 70px #07172d55;text-align:center}
+.login-mark{width:58px;height:58px;margin:0 auto 15px;border-radius:17px;display:grid;place-items:center;background:#eaf3ff;color:#175ca8;font-size:29px}
+.login-panel h2{margin:0 0 8px;color:#102b50;font-size:23px}
+.login-panel p{margin:0 0 22px;color:#64748b;font-size:13px;line-height:1.6}
+.login-input{width:100%;padding:14px 15px;border:1px solid #dce5ef;border-radius:12px;font-size:16px;outline:none}
+.login-input:focus{border-color:#175ca8;box-shadow:0 0 0 3px #175ca81a}
+.login-btn{width:100%;margin-top:13px;padding:13px;border:0;border-radius:12px;background:#175ca8;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.login-error{min-height:20px;margin-top:12px;color:#c62828;font-size:13px}
+body.locked{overflow:hidden}
+
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.hero{padding:25px 16px 32px}.pill{display:none}main{padding:22px 14px 30px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:185px;padding:18px}.toolbar{align-items:stretch}.search{width:100%}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="login-panel" id="loginForm">
+    <div class="login-mark" aria-hidden="true">🔐</div>
+    <h2 id="loginTitle">DISTRICT E GOVERNANCE</h2>
+    <p>पोर्टल की सेवाएँ खोलने के लिए पासवर्ड दर्ज करें।</p>
+    <input class="login-input" id="portalPassword" type="password" placeholder="पासवर्ड दर्ज करें" autocomplete="current-password" required>
+    <button class="login-btn" type="submit">पोर्टल खोलें</button>
+    <div class="login-error" id="loginError" role="alert"></div>
+  </form>
+</div>
 <header class="hero">
   <div class="wrap">
     <div class="topline">
@@ -124,6 +147,34 @@ footer{text-align:center;color:#8190a3;font-size:12px;padding:0 20px 25px}
 </main>
 <footer>DISTRICT E GOVERNANCE · Kabirdham, Chhattisgarh</footer>
 <script>
+/*
+  Basic front-end password gate only.
+  This password is visible in the page source and is NOT secure authentication.
+*/
+const PORTAL_PASSWORD = 'Devesh@1988';
+const loginForm = document.getElementById('loginForm');
+const passwordInput = document.getElementById('portalPassword');
+const loginError = document.getElementById('loginError');
+const loginOverlay = document.getElementById('loginOverlay');
+
+if (sessionStorage.getItem('districtEgovAccess') === 'granted') {
+  loginOverlay.style.display = 'none';
+  document.body.classList.remove('locked');
+}
+loginForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (passwordInput.value === PORTAL_PASSWORD) {
+    sessionStorage.setItem('districtEgovAccess', 'granted');
+    loginOverlay.style.display = 'none';
+    document.body.classList.remove('locked');
+    loginError.textContent = '';
+  } else {
+    loginError.textContent = 'गलत पासवर्ड। कृपया दोबारा प्रयास करें।';
+    passwordInput.value = '';
+    passwordInput.focus();
+  }
+});
+
 const search = document.getElementById('search');
 const cards = [...document.querySelectorAll('.card')];
 const empty = document.getElementById('empty');
