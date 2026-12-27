@@ -48,7 +48,8 @@ footer{text-align:center;color:#8190a3;font-size:12px;padding:0 20px 25px}
 .actw-summary::-webkit-details-marker{display:none}
 .actw-summary .open .arrow{transition:transform .2s ease}
 .actw-group[open] .actw-summary .open .arrow{transform:rotate(180deg)}
-.actw-sheets{margin-top:16px}
+.actw-sheets{margin-top:16px;grid-column:1/-1}
+.portal-group-grid .actw-group[open]{grid-column:1/-1}
 
 
 /* Access gate */
@@ -154,6 +155,7 @@ body.locked{overflow:hidden}
     <div class="section-title">अतिरिक्त पोर्टल</div>
     <div class="count">अधिकृत Google Sheets देखने के लिए बॉक्स पर क्लिक करें।</div>
   </div>
+  <div class="grid portal-group-grid">
   <details class="actw-group" id="actwGroup">
     <summary class="card actw-summary">
       <div class="card-top"><div class="icon">📋</div><span class="tag">Google Sheets · 02</span></div>
@@ -237,6 +239,7 @@ body.locked{overflow:hidden}
       </a>
     </section>
   </details>
+  </div>
 
   <div class="note">
     <strong>सूचना:</strong> यह मुख्य सेवा-सूची पोर्टल है। प्रत्येक सेवा अपने अलग GitHub Pages लिंक पर खुलेगी। मूल छह पोर्टल स्वतंत्र रहेंगे और उनमें कोई बदलाव नहीं होगा।
