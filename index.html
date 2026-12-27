@@ -81,6 +81,30 @@ body.locked{overflow:hidden}
 
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.hero{padding:25px 16px 32px}.pill{display:none}main{padding:22px 14px 30px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:185px;padding:18px}.toolbar{align-items:stretch}.search{width:100%}}
+
+
+
+
+.top-portals{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+  margin-top:8px;
+}
+.top-portals > .aadhaar-master,
+.top-portals > .sewa-top-card{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  margin:0;
+}
+.top-portals > .aadhaar-master[open]{grid-column:1/-1}
+.top-portals > .sewa-top-card{min-height:210px}
+@media(max-width:700px){
+  .top-portals{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body class="locked">
@@ -112,6 +136,7 @@ body.locked{overflow:hidden}
 </header>
 
 <main>
+  <section class="grid top-portals" id="topPortals">
   <details class="aadhaar-master" id="aadhaarMaster">
     <summary class="card actw-summary aadhaar-master-summary">
       <div class="card-top"><div class="icon">🪪</div><span class="tag">सभी आधार सेवाएँ</span></div>
@@ -174,6 +199,13 @@ body.locked{overflow:hidden}
   </section>
     </div>
   </details>
+    <a class="card sewa-top-card" href="https://deveshsinghkshatriya-stack.github.io/SEWA-SETU-OPERATOR-KABIRDHAM/" target="_blank" rel="noopener noreferrer" data-search="sewa setu operator kabirdham सेवा सेतु">
+      <div class="card-top"><div class="icon">🧾</div><span class="tag">SEWA SETU</span></div>
+      <h2>SEWA SETU</h2>
+      <p>कबीरधाम जिले का सेवा सेतु ऑपरेटर पोर्टल।</p>
+      <div class="open"><span>सेवा सेतु खोलें</span><span class="arrow">↗</span></div>
+    </a>
+  </section>
 
   <div style="margin:30px 0 14px">
     <div class="section-title">अतिरिक्त पोर्टल</div>
@@ -276,6 +308,9 @@ body.locked{overflow:hidden}
     </section>
   </details>
   </div>
+
+
+
 
   <div class="note">
     <strong>सूचना:</strong> यह मुख्य सेवा-सूची पोर्टल है। प्रत्येक सेवा अपने अलग GitHub Pages लिंक पर खुलेगी। मूल छह पोर्टल स्वतंत्र रहेंगे और उनमें कोई बदलाव नहीं होगा।
