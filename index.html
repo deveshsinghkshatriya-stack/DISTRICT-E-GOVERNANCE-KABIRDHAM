@@ -43,6 +43,14 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 42px}
 .note{margin-top:22px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--muted);font-size:12px;line-height:1.6}
 footer{text-align:center;color:#8190a3;font-size:12px;padding:0 20px 25px}
 
+.actw-group{margin-bottom:22px}
+.actw-summary{display:block;cursor:pointer;list-style:none;max-width:100%}
+.actw-summary::-webkit-details-marker{display:none}
+.actw-summary .open .arrow{transition:transform .2s ease}
+.actw-group[open] .actw-summary .open .arrow{transform:rotate(180deg)}
+.actw-sheets{margin-top:16px}
+
+
 /* Access gate */
 .login-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0b1f3aee,#175ca8ee);backdrop-filter:blur(7px)}
 .login-panel{width:min(100%,410px);padding:32px 28px;background:#fff;border:1px solid #ffffff70;border-radius:22px;box-shadow:0 24px 70px #07172d55;text-align:center}
@@ -143,23 +151,31 @@ body.locked{overflow:hidden}
 
 
   <div style="margin:30px 0 14px">
-    <div class="section-title">Google Sheets</div>
-    <div class="count">अधिकृत Google Sheets खोलने के लिए संबंधित कार्ड चुनें।</div>
+    <div class="section-title">अतिरिक्त पोर्टल</div>
+    <div class="count">अधिकृत Google Sheets देखने के लिए बॉक्स पर क्लिक करें।</div>
   </div>
-  <section class="grid" id="sheets">
-    <a class="card" href="https://docs.google.com/spreadsheets/d/1arHsZuWqKt67FoQxh_bMtP24o9ELu0CxEWp8SPqMtUI/edit?gid=898672726#gid=898672726" target="_blank" rel="noopener noreferrer" data-search="google sheet 01 spreadsheet पहली शीट">
-      <div class="card-top"><div class="icon">📊</div><span class="tag">Google Sheet 01</span></div>
-      <h2>Google Sheet 01</h2>
-      <p>पहली Google Spreadsheet खोलें।</p>
-      <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-    </a>
-    <a class="card" href="https://docs.google.com/spreadsheets/d/1KVcjTUvJtjj5FgKXOP6xnb9B9941bbq0OI3oBK1apo8/edit?gid=1386134643#gid=1386134643" target="_blank" rel="noopener noreferrer" data-search="google sheet 02 spreadsheet दूसरी शीट">
-      <div class="card-top"><div class="icon">📈</div><span class="tag">Google Sheet 02</span></div>
-      <h2>Google Sheet 02</h2>
-      <p>दूसरी Google Spreadsheet खोलें।</p>
-      <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-    </a>
-  </section>
+  <details class="actw-group" id="actwGroup">
+    <summary class="card actw-summary">
+      <div class="card-top"><div class="icon">📋</div><span class="tag">Google Sheets · 02</span></div>
+      <h2>ACTW आधार एंट्री</h2>
+      <p>पंडरिया और बोड़ला की ACTW आधार एंट्री शीट यहाँ उपलब्ध हैं।</p>
+      <div class="open"><span>शीट देखने के लिए क्लिक करें</span><span class="arrow">⌄</span></div>
+    </summary>
+    <section class="grid actw-sheets" id="sheets">
+      <a class="card" href="https://docs.google.com/spreadsheets/d/1arHsZuWqKt67FoQxh_bMtP24o9ELu0CxEWp8SPqMtUI/edit?gid=898672726#gid=898672726" target="_blank" rel="noopener noreferrer" data-search="pandariya pvtg actw google sheet 01">
+        <div class="card-top"><div class="icon">📊</div><span class="tag">Google Sheet 01</span></div>
+        <h2>PANDARIYA PVTG ACTW</h2>
+        <p>पंडरिया की ACTW आधार एंट्री Google Sheet।</p>
+        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
+      </a>
+      <a class="card" href="https://docs.google.com/spreadsheets/d/1KVcjTUvJtjj5FgKXOP6xnb9B9941bbq0OI3oBK1apo8/edit?gid=1386134643#gid=1386134643" target="_blank" rel="noopener noreferrer" data-search="bodla pvtg actw google sheet 02">
+        <div class="card-top"><div class="icon">📈</div><span class="tag">Google Sheet 02</span></div>
+        <h2>BODLA PVTG ACTW</h2>
+        <p>बोड़ला की ACTW आधार एंट्री Google Sheet।</p>
+        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
+      </a>
+    </section>
+  </details>
 
   <div class="note">
     <strong>सूचना:</strong> यह मुख्य सेवा-सूची पोर्टल है। प्रत्येक सेवा अपने अलग GitHub Pages लिंक पर खुलेगी। मूल छह पोर्टल स्वतंत्र रहेंगे और उनमें कोई बदलाव नहीं होगा।
