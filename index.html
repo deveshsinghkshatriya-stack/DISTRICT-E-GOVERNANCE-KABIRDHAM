@@ -48,7 +48,12 @@ footer{text-align:center;color:#8190a3;font-size:12px;padding:0 20px 25px}
 .actw-summary::-webkit-details-marker{display:none}
 .actw-summary .open .arrow{transition:transform .2s ease}
 .actw-group[open] .actw-summary .open .arrow{transform:rotate(180deg)}
-.actw-sheets{margin-top:16px;grid-column:1/-1}
+.actw-sheets{margin-top:0;grid-column:1/-1}
+.sheet-picker-heading{margin:16px 0 12px;padding:14px 17px;border:1px solid var(--line);border-radius:14px;background:#edf5ff;display:flex;flex-direction:column;gap:4px;color:#173b63}
+.sheet-picker-heading strong{font-size:14px}
+.sheet-picker-heading span{font-size:12px;color:var(--muted)}
+.actw-sheets{padding:0 0 6px}
+
 .portal-group-grid .actw-group[open]{grid-column:1/-1}
 
 
@@ -97,6 +102,14 @@ body.locked{overflow:hidden}
 </header>
 
 <main>
+  <details class="aadhaar-master" id="aadhaarMaster">
+    <summary class="card actw-summary aadhaar-master-summary">
+      <div class="card-top"><div class="icon">🪪</div><span class="tag">सभी आधार सेवाएँ</span></div>
+      <h2>आधार पोर्टल</h2>
+      <p>आधार से संबंधित सभी ऑनलाइन सेवाएँ, ACTW और WDC आधार एंट्री एक ही स्थान पर उपलब्ध हैं।</p>
+      <div class="open"><span>आधार की सभी सेवाएँ देखने के लिए क्लिक करें</span><span class="arrow">⌄</span></div>
+    </summary>
+    <div class="aadhaar-master-content">
   <div class="toolbar">
     <div>
       <div class="section-title">उपलब्ध सेवाएँ</div>
@@ -163,6 +176,10 @@ body.locked{overflow:hidden}
       <p>पंडरिया और बोड़ला की ACTW आधार एंट्री शीट यहाँ उपलब्ध हैं।</p>
       <div class="open"><span>शीट देखने के लिए क्लिक करें</span><span class="arrow">⌄</span></div>
     </summary>
+    <div class="sheet-picker-heading">
+      <strong>ACTW आधार एंट्री — शीट चुनें</strong>
+      <span>किसी शीट कार्ड पर क्लिक करने से Google Sheet खुलेगी।</span>
+    </div>
     <section class="grid actw-sheets" id="sheets">
       <a class="card" href="https://docs.google.com/spreadsheets/d/1arHsZuWqKt67FoQxh_bMtP24o9ELu0CxEWp8SPqMtUI/edit?gid=898672726#gid=898672726" target="_blank" rel="noopener noreferrer" data-search="pandariya pvtg actw google sheet 01">
         <div class="card-top"><div class="icon">📊</div><span class="tag">Google Sheet 01</span></div>
@@ -187,6 +204,10 @@ body.locked{overflow:hidden}
       <p>WDC Master Data और विभिन्न क्षेत्रों की आधार एंट्री शीट देखने के लिए क्लिक करें।</p>
       <div class="open"><span>शीट देखने के लिए क्लिक करें</span><span class="arrow">⌄</span></div>
     </summary>
+    <div class="sheet-picker-heading">
+      <strong>WDC आधार एंट्री — शीट चुनें</strong>
+      <span>अपना क्षेत्र चुनें; संबंधित Google Sheet नए टैब में खुलेगी।</span>
+    </div>
     <section class="grid actw-sheets" id="wdcSheets">
       <a class="card" href="https://docs.google.com/spreadsheets/d/1Gc2e8dYOnl-J_gfH663a0987AVA6DPwDa3_z9sc8Z_k/edit?gid=306835211#gid=306835211" target="_blank" rel="noopener noreferrer" data-search="wdc master data">
         <div class="card-top"><div class="icon">📊</div><span class="tag">WDC · Master</span></div>
@@ -236,6 +257,9 @@ body.locked{overflow:hidden}
     </section>
   </details>
   </div>
+
+    </div>
+  </details>
 
   <div class="note">
     <strong>सूचना:</strong> यह मुख्य सेवा-सूची पोर्टल है। प्रत्येक सेवा अपने अलग GitHub Pages लिंक पर खुलेगी। मूल छह पोर्टल स्वतंत्र रहेंगे और उनमें कोई बदलाव नहीं होगा।
