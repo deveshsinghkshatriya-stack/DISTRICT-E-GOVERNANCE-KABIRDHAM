@@ -53,6 +53,16 @@ footer{text-align:center;color:#8190a3;font-size:12px;padding:0 20px 25px}
 .sheet-picker-heading strong{font-size:14px}
 .sheet-picker-heading span{font-size:12px;color:var(--muted)}
 .actw-sheets{padding:0 0 6px}
+/* ACTW/WDC open as separate inner portal views */
+.portal-group-grid.has-open{display:block}
+.portal-group-grid.has-open .actw-group:not([open]){display:none}
+.portal-group-grid .actw-group[open]{display:block;width:100%;margin:0}
+.actw-group[open]>.actw-summary{display:none}
+.inner-portal-toolbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 18px;padding:4px 0}
+.inner-portal-toolbar>span{font-size:20px;font-weight:700;color:#17324f}
+.back-portal{border:1px solid #d6e2ef;background:#fff;color:#245b91;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.back-portal:hover{background:#edf5ff}
+
 
 .portal-group-grid .actw-group[open]{grid-column:1/-1}
 
@@ -177,6 +187,10 @@ body.locked{overflow:hidden}
       <p>पंडरिया और बोड़ला की ACTW आधार एंट्री शीट यहाँ उपलब्ध हैं।</p>
       <div class="open"><span>शीट देखने के लिए क्लिक करें</span><span class="arrow">⌄</span></div>
     </summary>
+    <div class="inner-portal-toolbar">
+      <button type="button" class="back-portal" data-back="actwGroup">← मुख्य पोर्टल पर वापस जाएँ</button>
+      <span>ACTW आधार एंट्री</span>
+    </div>
     <div class="sheet-picker-heading">
       <strong>ACTW आधार एंट्री — शीट चुनें</strong>
       <span>किसी शीट कार्ड पर क्लिक करने से Google Sheet खुलेगी।</span>
@@ -205,6 +219,10 @@ body.locked{overflow:hidden}
       <p>WDC Master Data और विभिन्न क्षेत्रों की आधार एंट्री शीट देखने के लिए क्लिक करें।</p>
       <div class="open"><span>शीट देखने के लिए क्लिक करें</span><span class="arrow">⌄</span></div>
     </summary>
+    <div class="inner-portal-toolbar">
+      <button type="button" class="back-portal" data-back="wdcGroup">← मुख्य पोर्टल पर वापस जाएँ</button>
+      <span>WDC AADHAAR ENTRY</span>
+    </div>
     <div class="sheet-picker-heading">
       <strong>WDC आधार एंट्री — शीट चुनें</strong>
       <span>अपना क्षेत्र चुनें; संबंधित Google Sheet नए टैब में खुलेगी।</span>
@@ -291,6 +309,29 @@ loginForm.addEventListener('submit', (event) => {
     passwordInput.value = '';
     passwordInput.focus();
   }
+});
+
+
+// Make ACTW/WDC behave like separate pages instead of expanding below the parent card.
+const portalGrid = document.querySelector('.portal-group-grid');
+const portalDetails = [...document.querySelectorAll('#actwGroup, #wdcGroup')];
+portalDetails.forEach(portal => {
+  portal.addEventListener('toggle', () => {
+    const opened = portalDetails.find(item => item.open);
+    portalGrid.classList.toggle('has-open', Boolean(opened));
+    if (opened) {
+      portalDetails.forEach(item => { if (item !== opened) item.open = false; });
+      opened.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+document.querySelectorAll('.back-portal').forEach(button => {
+  button.addEventListener('click', () => {
+    const portal = document.getElementById(button.dataset.back);
+    portal.open = false;
+    portalGrid.classList.remove('has-open');
+    portal.scrollIntoView({behavior:'smooth', block:'center'});
+  });
 });
 
 const search = document.getElementById('search');
